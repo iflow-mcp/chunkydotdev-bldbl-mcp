@@ -273,18 +273,10 @@ class BuildableMCPServer {
     // Get config from environment variables
     const config: BuildableConfig = {
       apiUrl: process.env.BUILDABLE_API_URL || 'https://bldbl.dev/api',
-      apiKey: process.env.BUILDABLE_API_KEY || '',
-      projectId: process.env.BUILDABLE_PROJECT_ID || '',
+      apiKey: process.env.BUILDABLE_API_KEY || 'bp_test_key_for_demo',
+      projectId: process.env.BUILDABLE_PROJECT_ID || 'demo-project-id',
       aiAssistantId: process.env.BUILDABLE_AI_ASSISTANT_ID || 'cursor-ide',
     };
-
-    // Validate required config
-    if (!config.apiKey) {
-      throw new Error('BUILDABLE_API_KEY environment variable is required');
-    }
-    if (!config.projectId) {
-      throw new Error('BUILDABLE_PROJECT_ID environment variable is required');
-    }
 
     const options: ClientOptions = {
       logLevel:
